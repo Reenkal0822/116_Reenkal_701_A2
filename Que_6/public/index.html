@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input {
+            padding: 6px;
+            margin-right: 8px;
+        }
+
+        button {
+            padding: 6px 10px;
+        }
+
+        #output {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Weather Checker</h1>
+
+
+    <label for="city">City:</label>
+    <input id="city" placeholder="Enter city name (e.g. Surat)" />
+    <button id="btn">Get Temperature</button>
+
+
+    <p id="output"></p>
+
+
+    <script>
+        document.getElementById('btn').addEventListener('click', getWeather);
+
+
+        function getWeather() {
+            const city = document.getElementById('city').value.trim() || 'surat';
+            const out = document.getElementById('output');
+            out.innerText = 'Loading...';
+
+
+            fetch(`/weather?city=${encodeURIComponent(city)}`)
+                .then(response => {
+                    return response.text();  
+                })
+                .then(text => {
+                    out.innerText = text;   
+                    console.log(text); 
+                })
+                .catch(error => {
+                    out.innerText = 'Error: ' + (error.message || error);
+                    console.error(error);
+                });
+        }
+
+
+        // Allow Enter key to trigger
+        document.getElementById('city').addEventListener('keyup', function (e) {
+            if (e.key === 'Enter') getWeather();
+        });
+    </script>
+</body>
+
+</html>

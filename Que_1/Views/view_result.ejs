@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registration Result</title>
+</head>
+   
+<style>
+  img.profile-pic {
+  width: 50px;
+  height: auto;
+}
+
+img.other-pic {
+  width: 100px;
+  height: auto;
+  margin: 5px;
+}
+</style>
+<body>
+  <h1>Submitted Data</h1>
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Gender</th>
+      <th>Hobbies</th>
+      <th>Profile Pic</th>
+      <th>Other Pics</th>
+    </tr>
+    <tr>
+      <td><%= data.uname %></td>
+      <td><%= data.email %></td>
+      <td><%= data.gender %></td>
+      <td><%= Array.isArray(data.hobby) ? data.hobby.join(', ') : data.hobby %></td>
+      <td>
+        <% if (profilePic) { %>
+          <img src="/uploads/<%= profilePic %>" width="100"><br/>
+          <a href="/download/<%= profilePic %>">Download</a>
+        <% } else { %>
+          No Profile Pic
+        <% } %>
+      </td>
+      <td>
+        <% if (otherPics.length > 0) { %>
+          <% otherPics.forEach(pic => { %>
+            <img src="/uploads/<%= pic %>" width="100"><br/>
+            <a href="/download/<%= pic %>">Download</a><br/>
+          <% }) %>
+        <% } else { %>
+          No Other Pics
+        <% } %>
+      </td>
+    </tr>
+  </table>
+  <br/>
+  <a href="/">Back to Form</a>
+</body>
+</html>

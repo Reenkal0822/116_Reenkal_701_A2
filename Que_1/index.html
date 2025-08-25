@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post" action="index.html" >
+        Username<input type="text" id="uname" name="uname"><br/><br/>
+        Password<input type="text" id="password" name="password"><br/><br/>
+        Confirm Password<input type="text" id="cpass" name="cpass"><br/><br/>
+        Email<input type="text" id="email" name="email"><br/><br/>
+        <label>Gender</label>
+        <input type="radio" id="gender" name="gender" value="male">Male
+        <input type="radio" id="gender" name="gender" value="female">Female
+        <label>Hobbies</label>
+         <input type="checkbox" id="hobby" name="hobby" value="Reading">Reading
+         <input type="checkbox" id="hobby" name="hobby" value="Writing">Writing
+         <input type="checkbox" id="hobby" name="hobby" value="Climbing">Climbing
+
+         <label>Upload Pic</label>
+         <input type="file" id="pic" name="pic">
+        <label>Other Files</label>
+        <input type="file" id="pics[]" name="pics[]" multiple="multiple">
+
+        <input type="submit" id="submit" name="submit">
+    </form>
+</body>
+</html>
